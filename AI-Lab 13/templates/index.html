@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Titanic Survival Prediction</title>
+</head>
+<body>
+
+    <h1>Titanic Survival Prediction</h1>
+
+    <form method="POST">
+
+        <label>Passenger Class:</label>
+        <select name="Pclass" required>
+            <option value="">Select Class</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </select>
+        <br><br>
+
+        <label>Sex:</label>
+        <select name="Sex" required>
+            <option value="">Select Sex</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+        <br><br>
+
+        <label>Age:</label>
+        <input type="number" name="Age" min="0" step="any" required>
+        <br><br>
+
+        <label>Siblings/Spouses:</label>
+        <input type="number" name="SibSp" min="0" step="1" required>
+        <br><br>
+
+        <label>Parents/Children:</label>
+        <input type="number" name="Parch" min="0" step="1" required>
+        <br><br>
+
+        <label>Fare:</label>
+        <input type="number" name="Fare" min="0" step="any" required>
+        <br><br>
+
+        <label>Embarked:</label>
+        <select name="Embarked" required>
+            <option value="">Select Port</option>
+            <option value="S">S</option>
+            <option value="C">C</option>
+            <option value="Q">Q</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if prediction %}
+        <h2>Prediction: {{ prediction }}</h2>
+    {% endif %}
+
+    {% if error %}
+        <h2>{{ error }}</h2>
+    {% endif %}
+
+</body>
+</html>
